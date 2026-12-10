@@ -159,6 +159,7 @@ nav a.active { color: var(--bronze); }
 }
 .hero-content > * { pointer-events: auto; }
 .hero-content p { color: var(--text-main); font-size: 1.15rem; max-width: 480px; margin-bottom: 48px; font-weight: 300; }
+.hero-content p.hero-sub { font-size: 0.95rem; color: rgba(255,255,255,0.78); max-width: 480px; margin-top: -24px; margin-bottom: 40px; line-height: 1.6; }
 .hero-content h1 {
   font-size: 3.56rem; font-weight: 300; line-height: 1.08;
   letter-spacing: -1px; margin-bottom: 32px; margin-top: 48px; text-transform: uppercase;
@@ -365,7 +366,8 @@ nav a.active { color: var(--bronze); }
     margin-bottom: 16px;
   }
   .hero-content > * { max-width: 100%; }
-  .hero-content p { order: 2; margin: 0 auto -50px; max-width: 480px; font-size: 1rem; }
+  .hero-content p { order: 2; margin: 0 auto 10px; max-width: 480px; font-size: 1rem; }
+  .hero-content p.hero-sub { order: 2; margin: 0 auto -50px; font-size: 0.88rem; line-height: 1.55; max-width: 340px; }
   .btn-hero { order: 4; width: auto; max-width: 380px; padding: 16px 36px; font-size: 0.9rem; white-space: nowrap; display: block; margin: -70px auto 0; position: relative; z-index: 2; }
   .hero-graphics {
     order: 3;
@@ -916,6 +918,7 @@ nav a.active { color: var(--bronze); }
     <div class="hero-content">
       <h1>Precision in every figure.<br>Clarity for your growth.</h1>
       <p>Dedicated bookkeeping &amp; financial analysis for ambitious Canadian ventures. Your numbers, mastered.</p>
+      <p class="hero-sub">Online bookkeeping for Canadian small businesses &mdash; monthly books, catch-up, year-end, GST/HST/PST support. Serving clients across Canada.</p>
       <a class="btn-hero" href="/pricing" aria-label="View pricing plans">View Pricing Plans</a>
     </div>
     <div class="hero-graphics">
@@ -923,6 +926,8 @@ nav a.active { color: var(--bronze); }
     </div>
   </div>
 </section>
+<section class="serving-line" aria-label="Areas we serve"><div class="container"><p style="text-align:center;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.9;padding:18px 0 20px;">Serving businesses across Canada &mdash; <a href="/bookkeeping-manitoba" style="color:#D59469;text-decoration:none;">Manitoba</a> &middot; <a href="/bookkeeping-alberta" style="color:#D59469;text-decoration:none;">Alberta</a> &middot; <a href="/bookkeeping-ontario" style="color:#D59469;text-decoration:none;">Ontario</a> &middot; <a href="/bookkeeping-british-columbia" style="color:#D59469;text-decoration:none;">British Columbia</a> &middot; <a href="/bookkeeping-saskatchewan" style="color:#D59469;text-decoration:none;">Saskatchewan</a></p></div></section>
+
 
 <section class="services-section" id="services">
   <div class="container">
@@ -1113,8 +1118,6 @@ nav a.active { color: var(--bronze); }
     </div>
   </div>
 </section>
-
-<section class="serving-line" aria-label="Areas we serve"><div class="container"><p style="text-align:center;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.9;padding:8px 0 44px;">Serving businesses across Canada &mdash; <a href="/bookkeeping-manitoba" style="color:#D59469;text-decoration:none;">Manitoba</a> &middot; <a href="/bookkeeping-alberta" style="color:#D59469;text-decoration:none;">Alberta</a> &middot; <a href="/bookkeeping-ontario" style="color:#D59469;text-decoration:none;">Ontario</a> &middot; <a href="/bookkeeping-british-columbia" style="color:#D59469;text-decoration:none;">British Columbia</a> &middot; <a href="/bookkeeping-saskatchewan" style="color:#D59469;text-decoration:none;">Saskatchewan</a></p></div></section>
 
 <!-- Flexible Plan -->
 <section class="flex-plan-section">

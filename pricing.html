@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing — B-Stage Bookkeeping</title>
-  <meta name="description" content="Transparent bookkeeping packages for Canadian businesses. Core, Growth, and Scale plans starting at C$250/month.">
+  <meta name="description" content="Transparent bookkeeping packages and personal tax return preparation for Canadian businesses, individuals, sole proprietors and rental-property owners.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -25,7 +25,7 @@
   <!-- SEO -->
   <meta name="robots" content="index, follow">
   <meta name="author" content="B-Stage Bookkeeping">
-  <meta name="keywords" content="bookkeeping pricing Canada, bookkeeping packages Canada, CRA compliance pricing, small business bookkeeping cost Canada">
+  <meta name="keywords" content="bookkeeping pricing Canada, bookkeeping packages Canada, personal tax return preparation, T1 tax return, self-employed T1, T2125 preparation, rental income T776, small business bookkeeping cost Canada">
   <link rel="canonical" href="https://beestage.ca/pricing">
 
   <!-- Schema Markup -->
@@ -44,14 +44,14 @@
       "@type": "Country",
       "name": "Canada"
     },
-    "priceRange": "C$250 - C$800",
+    "priceRange": "C$75 - C$800",
     "openingHours": "Mo-Fr 09:00-18:00",
     "sameAs": [
       "https://share.google/2QQOuX1PEvF26DStp"
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Bookkeeping Packages",
+      "name": "Bookkeeping and Personal Tax Services",
       "itemListElement": [
         {
           "@type": "Offer",
@@ -73,6 +73,27 @@
           "price": "800",
           "priceCurrency": "CAD",
           "description": "Complete back-office outsourcing with CPA coordination."
+        },
+        {
+          "@type": "Offer",
+          "name": "Simple T1 Tax Return",
+          "price": "90",
+          "priceCurrency": "CAD",
+          "description": "Personal income tax return preparation for individuals with straightforward Canadian tax slips and deductions."
+        },
+        {
+          "@type": "Offer",
+          "name": "Self-Employed T1 and T2125",
+          "price": "250",
+          "priceCurrency": "CAD",
+          "description": "Personal tax return preparation for sole proprietors, freelancers, contractors and self-employed professionals."
+        },
+        {
+          "@type": "Offer",
+          "name": "Rental Income T1 and T776",
+          "price": "200",
+          "priceCurrency": "CAD",
+          "description": "Personal tax return preparation for individuals reporting Canadian rental income and expenses."
         }
       ]
     }
@@ -83,7 +104,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://beestage.ca/pricing">
   <meta property="og:title" content="Pricing — B-Stage Bookkeeping">
-  <meta property="og:description" content="Transparent bookkeeping packages for Canadian businesses. Starting at C$250/month.">
+  <meta property="og:description" content="Transparent bookkeeping packages and personal tax return preparation for Canadian businesses and individuals.">
   <meta property="og:image" content="https://beestage.ca/og-image.jpg">
   <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="B-Stage Bookkeeping">
@@ -92,7 +113,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://beestage.ca/pricing">
   <meta name="twitter:title" content="Pricing — B-Stage Bookkeeping">
-  <meta name="twitter:description" content="Transparent bookkeeping packages for Canadian businesses. Starting at C$250/month.">
+  <meta name="twitter:description" content="Transparent bookkeeping packages and personal tax return preparation for Canadian businesses and individuals.">
   <meta name="twitter:image" content="https://beestage.ca/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -543,6 +564,46 @@
   .v3-grid { grid-template-columns: 1fr; gap: 32px; }
   .v3-cta-bar { flex-direction: column; text-align: center; }
 }
+
+/* ── One-time & standalone services (collapsible) ── */
+.sa-section { padding: 40px 0 8px; }
+.sa-toggle { border: 1px solid rgba(167,109,69,0.3); border-radius: 10px; background: #121214; overflow: hidden; }
+.sa-toggle[open] { border-color: rgba(167,109,69,0.5); }
+.sa-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 36px; transition: background 0.2s; -webkit-tap-highlight-color: transparent; }
+.sa-summary::-webkit-details-marker { display: none; }
+.sa-summary:hover { background: #17140f; }
+.sa-summary:focus-visible { outline: 2px solid #A76D45; outline-offset: -2px; }
+.sa-summary-text { display: flex; flex-direction: column; gap: 8px; }
+.sa-eyebrow { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #A76D45; font-weight: 600; }
+.sa-title { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 300; color: #fff; line-height: 1.25; }
+.sa-title strong { font-weight: 700; color: #A76D45; }
+.sa-sub { font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 300; line-height: 1.5; }
+.sa-chevron { flex-shrink: 0; width: 46px; height: 46px; border: 1px solid rgba(167,109,69,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s, background 0.2s; }
+.sa-chevron svg { width: 20px; height: 20px; stroke: #A76D45; }
+.sa-summary:hover .sa-chevron { background: rgba(167,109,69,0.12); }
+.sa-toggle[open] .sa-chevron { transform: rotate(180deg); }
+.sa-panel { border-top: 1px solid rgba(167,109,69,0.2); padding: 32px 0 0; }
+.sa-head { padding: 0 36px; margin-bottom: 28px; }
+.sa-head p { font-size: 0.92rem; color: rgba(255,255,255,0.7); font-weight: 300; max-width: 760px; margin-bottom: 8px; }
+.sa-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: rgba(167,109,69,0.12); border-top: 1px solid rgba(167,109,69,0.12); }
+.sa-card { background: var(--bg-color); padding: 36px 32px; position: relative; display: flex; flex-direction: column; }
+.sa-name { font-size: 1.2rem; }
+.sa-price { font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: 4px; color: #fff; }
+.sa-list { margin-bottom: 14px; }
+.sa-note { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.6; margin-bottom: 28px; flex: 1; }
+.sa-card .sa-list:last-of-type { flex: 1; }
+.sa-custom { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 36px; background: #121214; border-left: 3px solid #A76D45; border-top: 1px solid rgba(167,109,69,0.12); }
+.sa-custom h3 { font-size: 1rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.sa-custom p { font-size: 0.84rem; color: rgba(255,255,255,0.65); font-weight: 300; max-width: 640px; }
+@media (max-width: 992px) { .sa-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) {
+  .sa-summary { padding: 22px 20px; gap: 14px; }
+  .sa-chevron { width: 40px; height: 40px; }
+  .sa-head { padding: 0 20px; }
+  .sa-grid { grid-template-columns: 1fr; }
+  .sa-card { padding: 32px 24px; }
+  .sa-custom { flex-direction: column; text-align: center; padding: 28px 24px; }
+}
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-032Q2C6K6S"></script>
@@ -694,6 +755,357 @@
       </div>
 
     </div>
+
+    <!-- One-time & standalone services (collapsed by default) -->
+    <section class="sa-section" id="standalone-services" aria-labelledby="sa-title">
+      <details class="sa-toggle">
+        <summary class="sa-summary">
+          <span class="sa-summary-text">
+            <span class="sa-eyebrow">Need something different?</span>
+            <span class="sa-title" id="sa-title">One-time &amp; <strong>standalone services</strong></span>
+            <span class="sa-sub">Health check, catch-up, payroll, GST/HST filing, setup and more &mdash; tap to view all services</span>
+          </span>
+          <span class="sa-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sa-panel">
+          <div class="sa-head">
+            <p>Not every business needs a monthly package. Choose a standalone service, solve a specific bookkeeping problem, or let us build a custom combination around your needs.</p>
+            <p>All prices are in CAD and exclude applicable GST/HST and PST. Final pricing is confirmed in writing before work begins.</p>
+          </div>
+          <div class="sa-grid">
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Review</div>
+          <h3 class="hcard-name sa-name">Bookkeeping Health Check</h3>
+          <div class="hcard-desc">Not sure whether your books are accurate? We review your current bookkeeping setup and identify issues before they become expensive problems.</div>
+          <div class="sa-price">C$250</div>
+          <div class="hcard-per">one-time</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Review of up to three months of bookkeeping</li>
+            <li>Review of up to two bank or credit card accounts</li>
+            <li>Reconciliation and categorization check</li>
+            <li>Chart of accounts review</li>
+            <li>GST/HST or PST setup review</li>
+            <li>Identification of missing, duplicated or incorrectly recorded transactions</li>
+            <li>Written summary with recommended next steps</li>
+          </ul>
+          <p class="sa-note">More complex files or additional periods are quoted separately.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Health Check — C$250')" aria-label="Get started with Bookkeeping Health Check">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Catch-Up</div>
+          <h3 class="hcard-name sa-name">Catch-Up &amp; Cleanup Bookkeeping</h3>
+          <div class="hcard-desc">Behind on your bookkeeping or dealing with inaccurate records? We bring your books up to date and correct the issues preventing reliable reporting.</div>
+          <div class="sa-price">From C$250</div>
+          <div class="hcard-per">per month of records · C$500 minimum engagement</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Historical transaction entry and categorization</li>
+            <li>Bank and credit card reconciliation</li>
+            <li>Duplicate and missing transaction review</li>
+            <li>Correction of bookkeeping errors</li>
+            <li>Cleanup of uncategorized transactions</li>
+            <li>Opening balance review</li>
+            <li>GST/HST and PST account review</li>
+            <li>Accountant-ready financial records</li>
+          </ul>
+          <p class="sa-note">Every cleanup is reviewed first. You receive a fixed written quote before work begins.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Catch-Up & Cleanup — from C$250/month of records')" aria-label="Get started with Catch-Up &amp; Cleanup Bookkeeping">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Payroll</div>
+          <h3 class="hcard-name sa-name">Payroll Management</h3>
+          <div class="hcard-desc">Reliable payroll support for Canadian businesses without the administrative burden.</div>
+          <div class="sa-price">From C$100</div>
+          <div class="hcard-per">per month for up to two people · C$25 per additional employee or contractor</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Payroll processing support</li>
+            <li>Payroll transaction recording</li>
+            <li>Employee and contractor records</li>
+            <li>Payroll reconciliation</li>
+            <li>Source deduction and remittance support</li>
+            <li>T4 and T4A year-end support</li>
+            <li>Coordination with your payroll provider</li>
+          </ul>
+          <p class="sa-note">Weekly payroll, multiple provinces, ROEs and complex compensation arrangements may require a custom quote. Payroll software fees are not included.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Payroll Management — from C$100/mo')" aria-label="Get started with Payroll Management">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Personal</div>
+          <h3 class="hcard-name sa-name">Personal Bookkeeping</h3>
+          <div class="hcard-desc">Organized financial records are useful outside of business too. We help individuals and families keep personal transactions, documents and financial information properly organized.</div>
+          <div class="sa-price">From C$125</div>
+          <div class="hcard-per">per month</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Personal transaction categorization</li>
+            <li>Bank and credit card reconciliation</li>
+            <li>Receipt and document organization</li>
+            <li>Monthly income and expense summaries</li>
+            <li>Rental-property record organization</li>
+            <li>Preparation of organized information for your tax professional</li>
+          </ul>
+          <p class="sa-note">This service does not include investment, legal or tax advice.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Personal Bookkeeping — from C$125/mo')" aria-label="Get started with Personal Bookkeeping">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Sales Tax</div>
+          <h3 class="hcard-name sa-name">GST/HST &amp; PST Filing</h3>
+          <div class="hcard-desc">We review the relevant bookkeeping records, reconcile the applicable sales tax accounts and prepare the information required for filing.</div>
+          <div class="sa-price">From C$125</div>
+          <div class="hcard-per">per return</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Review of taxable sales</li>
+            <li>Review of tax collected</li>
+            <li>Review of eligible input tax credits</li>
+            <li>Sales tax account reconciliation</li>
+            <li>Return preparation and filing support</li>
+          </ul>
+          <p class="sa-note">Pricing assumes the underlying bookkeeping is complete and accurate. Catch-up or cleanup work is quoted separately.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('GST/HST & PST Filing — from C$125/return')" aria-label="Get started with GST/HST &amp; PST Filing">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Year-End</div>
+          <h3 class="hcard-name sa-name">Year-End Bookkeeping Preparation</h3>
+          <div class="hcard-desc">We prepare your records so your accountant or tax professional can complete the year-end process efficiently.</div>
+          <div class="sa-price">From C$400</div>
+          <div class="hcard-per">per fiscal year</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Year-end bank and credit card reconciliation</li>
+            <li>Review of outstanding transactions</li>
+            <li>Account balance review</li>
+            <li>Profit &amp; Loss and Balance Sheet preparation</li>
+            <li>Supporting-document organization</li>
+            <li>Accountant-ready bookkeeping package</li>
+          </ul>
+          <p class="sa-note">Tax return preparation, compilation engagements and CPA services are not included. Additional cleanup is quoted separately.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Year-End Preparation — from C$400/year')" aria-label="Get started with Year-End Bookkeeping Preparation">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Setup</div>
+          <h3 class="hcard-name sa-name">QuickBooks or Xero Setup</h3>
+          <div class="hcard-desc">Start with an accounting system built around the way your business actually operates.</div>
+          <div class="sa-price">From C$350</div>
+          <div class="hcard-per">one-time</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Company file setup</li>
+            <li>Customized chart of accounts</li>
+            <li>Bank and credit card connections</li>
+            <li>Sales tax configuration</li>
+            <li>Opening balance support</li>
+            <li>Basic workflow and reporting setup</li>
+          </ul>
+          <p class="sa-note">Migration from another accounting system starts at C$650 and is quoted according to data volume and complexity.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('QuickBooks / Xero Setup — from C$350')" aria-label="Get started with QuickBooks or Xero Setup">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>AP &amp; AR</div>
+          <h3 class="hcard-name sa-name">Accounts Payable &amp; Receivable</h3>
+          <div class="hcard-desc">Keep customer invoices, incoming payments and vendor bills organized without adding another administrative burden.</div>
+          <div class="sa-price">From C$250</div>
+          <div class="hcard-per">per month for one function · from C$400 for both</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Customer invoice support</li>
+            <li>Payment recording and tracking</li>
+            <li>Accounts receivable aging</li>
+            <li>Vendor bill recording</li>
+            <li>Accounts payable aging</li>
+            <li>Payment-status tracking</li>
+            <li>Monthly outstanding-balance reports</li>
+          </ul>
+          <p class="sa-note">Pricing depends on the number of invoices, bills, customers, vendors and required follow-up.</p>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Accounts Payable & Receivable — from C$250/mo')" aria-label="Get started with Accounts Payable &amp; Receivable">Get Started</button>
+        </div>
+        <div class="sa-card">
+          <div class="hcard-accent"></div>
+          <div class="hcard-tag"><span class="hcard-tag-dot"></span>Reporting</div>
+          <h3 class="hcard-name sa-name">Financial Reporting &amp; Monthly Review</h3>
+          <div class="hcard-desc">Turn bookkeeping records into information you can use to run the business.</div>
+          <div class="sa-price">From C$150</div>
+          <div class="hcard-per">per month</div>
+          <div class="hcard-divider"></div>
+          <ul class="hcard-list sa-list">
+            <li>Profit &amp; Loss Statement</li>
+            <li>Balance Sheet</li>
+            <li>Monthly and year-to-date comparisons</li>
+            <li>Cash-flow overview</li>
+            <li>Customized management reports</li>
+            <li>Short monthly review and explanation</li>
+          </ul>
+          <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Financial Reporting — from C$150/mo')" aria-label="Get started with Financial Reporting &amp; Monthly Review">Get Started</button>
+        </div>
+          </div>
+          <div class="sa-custom">
+            <div>
+              <h3>Custom bookkeeping plan</h3>
+              <p>Didn&#39;t find exactly what you need? Choose individual services or let us build a custom plan around your business. You will receive a clear scope of work and a fixed written price before we begin.</p>
+            </div>
+            <button class="btn-consult" onclick="openConsultModal('Custom Bookkeeping Plan')" aria-label="Build my custom bookkeeping plan">Build My Custom Plan</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Personal tax return preparation (collapsed by default) -->
+    <section class="sa-section" id="personal-tax-services" aria-labelledby="tax-services-title">
+      <details class="sa-toggle">
+        <summary class="sa-summary">
+          <span class="sa-summary-text">
+            <span class="sa-eyebrow">Annual filing services</span>
+            <span class="sa-title" id="tax-services-title">Personal <strong>tax return preparation</strong></span>
+            <span class="sa-sub">T1 returns for individuals, self-employed professionals and rental-property owners &mdash; tap to view options</span>
+          </span>
+          <span class="sa-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sa-panel">
+          <div class="sa-head">
+            <p>Choose the level of tax preparation that matches your situation. Every return is reviewed before filing, and the final price is confirmed before work begins.</p>
+            <p>All prices are in CAD and exclude applicable GST/HST. Additional schedules, incomplete records and complex tax situations may require a custom quote.</p>
+          </div>
+          <div class="sa-grid">
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Individual</div>
+              <h3 class="hcard-name sa-name">Simple T1 Tax Return</h3>
+              <div class="hcard-desc">Straightforward personal income tax preparation for individuals with standard Canadian tax slips and deductions.</div>
+              <div class="sa-price">From C$90</div>
+              <div class="hcard-per">per return</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Employment and pension slips</li>
+                <li>RRSP contributions</li>
+                <li>Tuition amounts</li>
+                <li>Medical expenses and donations</li>
+                <li>Common credits and deductions</li>
+                <li>Electronic filing where eligible</li>
+              </ul>
+              <p class="sa-note">Designed for a straightforward return without business, rental, foreign or complex investment income.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Simple T1 Tax Return — from C$90')" aria-label="Get started with a Simple T1 Tax Return">Get Started</button>
+            </div>
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Individual Plus</div>
+              <h3 class="hcard-name sa-name">T1 Plus Tax Return</h3>
+              <div class="hcard-desc">For individuals with multiple sources of income, additional schedules or a more detailed set of deductions and credits.</div>
+              <div class="sa-price">From C$125</div>
+              <div class="hcard-per">per return</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Multiple employment or pension slips</li>
+                <li>Investment income slips</li>
+                <li>Employment expenses</li>
+                <li>Detailed medical and donation claims</li>
+                <li>Student and family-related amounts</li>
+                <li>Electronic filing where eligible</li>
+              </ul>
+              <p class="sa-note">Capital gains, foreign reporting and other complex schedules are reviewed and quoted separately.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('T1 Plus Tax Return — from C$125')" aria-label="Get started with a T1 Plus Tax Return">Get Started</button>
+            </div>
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Self-Employed</div>
+              <h3 class="hcard-name sa-name">T1 + T2125</h3>
+              <div class="hcard-desc">Personal tax return preparation for sole proprietors, freelancers, contractors and self-employed professionals.</div>
+              <div class="sa-price">From C$250</div>
+              <div class="hcard-per">per return · includes one business activity</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Business or professional income</li>
+                <li>Eligible business expenses</li>
+                <li>Vehicle and home-office expenses</li>
+                <li>Capital cost allowance information</li>
+                <li>One T2125 business schedule</li>
+                <li>Electronic filing where eligible</li>
+              </ul>
+              <p class="sa-note">Pricing assumes organized income and expense records. Bookkeeping, catch-up work and each additional business activity are quoted separately.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Self-Employed T1 + T2125 — from C$250')" aria-label="Get started with a Self-Employed T1 and T2125 return">Get Started</button>
+            </div>
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Rental Income</div>
+              <h3 class="hcard-name sa-name">T1 + T776</h3>
+              <div class="hcard-desc">Personal tax return preparation for individuals reporting income and expenses from a Canadian rental property.</div>
+              <div class="sa-price">From C$200</div>
+              <div class="hcard-per">per return · includes one rental property</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Rental income reporting</li>
+                <li>Eligible rental expenses</li>
+                <li>Property-specific record review</li>
+                <li>One T776 rental schedule</li>
+                <li>Personal T1 preparation</li>
+                <li>Electronic filing where eligible</li>
+              </ul>
+              <p class="sa-note">Additional properties, co-ownership, property dispositions and incomplete records require a custom quote.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Rental Income T1 + T776 — from C$200')" aria-label="Get started with a Rental Income T1 and T776 return">Get Started</button>
+            </div>
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Previous Years</div>
+              <h3 class="hcard-name sa-name">Prior-Year Tax Return</h3>
+              <div class="hcard-desc">Need to file a missed personal tax return? We can prepare eligible prior-year T1 returns and help organize the required information.</div>
+              <div class="sa-price">From C$125</div>
+              <div class="hcard-per">per tax year</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Prior-year T1 preparation</li>
+                <li>Available tax-slip review</li>
+                <li>Common credits and deductions</li>
+                <li>Missing-information checklist</li>
+                <li>Electronic filing where eligible</li>
+              </ul>
+              <p class="sa-note">Self-employment, rental income and other complex schedules are priced according to the applicable return type.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('Prior-Year Tax Return — from C$125/year')" aria-label="Get started with a Prior-Year Tax Return">Get Started</button>
+            </div>
+
+            <div class="sa-card">
+              <div class="hcard-accent"></div>
+              <div class="hcard-tag"><span class="hcard-tag-dot"></span>Adjustment</div>
+              <h3 class="hcard-name sa-name">T1 Adjustment / ReFILE</h3>
+              <div class="hcard-desc">Correct or update an already-filed personal tax return when information was missed or reported incorrectly.</div>
+              <div class="sa-price">From C$75</div>
+              <div class="hcard-per">per adjustment</div>
+              <div class="hcard-divider"></div>
+              <ul class="hcard-list sa-list">
+                <li>Review of the original return</li>
+                <li>Review of new or corrected documents</li>
+                <li>Preparation of the requested adjustment</li>
+                <li>ReFILE submission where eligible</li>
+                <li>Summary of the change submitted</li>
+              </ul>
+              <p class="sa-note">The final price depends on the number of changes, years involved and complexity of the original return.</p>
+              <button class="hcard-btn hcard-btn-outline" onclick="openConsultModal('T1 Adjustment / ReFILE — from C$75')" aria-label="Get started with a T1 Adjustment or ReFILE">Get Started</button>
+            </div>
+
+          </div>
+          <div class="sa-custom">
+            <div>
+              <h3>Not sure which return applies?</h3>
+              <p>Tell us about your income sources and tax situation. We will confirm the required schedules, scope of work and price before preparation begins.</p>
+            </div>
+            <button class="btn-consult" onclick="openConsultModal('Personal Tax Return Consultation')" aria-label="Request a personal tax return consultation">Request a Consultation</button>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <!-- Flexible Plan -->
     <section class="v3-section">

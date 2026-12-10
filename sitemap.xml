@@ -32,9 +32,15 @@
   </url>
   <url>
     <loc>https://beestage.ca/blog</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beestage.ca/blog/does-manitoba-have-hst</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://beestage.ca/blog/year-end-bookkeeping-checklist</loc>

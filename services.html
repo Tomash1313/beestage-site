@@ -10,8 +10,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services — B-Stage Bookkeeping</title>
-  <meta name="description" content="Full-service bookkeeping for Canadian businesses — monthly bookkeeping, reconciliation, financial reporting, payroll, GST/HST filing, QuickBooks & Xero, and catch-up cleanup.">
+  <title>Bookkeeping Services in Canada — Monthly, Catch-Up &amp; Year-End | B-Stage</title>
+  <meta name="description" content="Bookkeeping services across Canada: monthly books, reconciliation, payroll support, GST/HST &amp; PST filing prep, QuickBooks &amp; Xero, catch-up cleanup, year-end.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -71,8 +71,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://beestage.ca/services">
-  <meta property="og:title" content="Services — B-Stage Bookkeeping">
-  <meta property="og:description" content="Full-service bookkeeping for Canadian businesses — from monthly bookkeeping to year-end support.">
+  <meta property="og:title" content="Bookkeeping Services in Canada | B-Stage Bookkeeping">
+  <meta property="og:description" content="Bookkeeping services across Canada: monthly books, reconciliation, payroll support, GST/HST &amp; PST filing prep, QuickBooks &amp; Xero, catch-up cleanup, year-end.">
   <meta property="og:image" content="https://beestage.ca/og-image.jpg">
   <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="B-Stage Bookkeeping">
@@ -80,8 +80,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://beestage.ca/services">
-  <meta name="twitter:title" content="Services — B-Stage Bookkeeping">
-  <meta name="twitter:description" content="Full-service bookkeeping for Canadian businesses — from monthly bookkeeping to year-end support.">
+  <meta name="twitter:title" content="Bookkeeping Services in Canada | B-Stage Bookkeeping">
+  <meta name="twitter:description" content="Bookkeeping services across Canada: monthly books, reconciliation, payroll support, GST/HST &amp; PST filing prep, QuickBooks &amp; Xero, catch-up cleanup, year-end.">
   <meta name="twitter:image" content="https://beestage.ca/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +143,7 @@
 
     /* ── Social icons inside the mobile burger menu (hidden on desktop header) ── */
     .nav-social { display: none; }
+    .nav-areas { display: none; }
     @media (max-width: 992px) {
       #nav-menu .nav-social { display: flex; gap: 16px; justify-content: center; }
       #nav-menu .nav-social a {
@@ -155,7 +156,7 @@
       #nav-menu .nav-social a:hover, #nav-menu .nav-social a:active { color: #D59469; border-color: #D59469; background: rgba(167,109,69,0.12); }
       #nav-menu .nav-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     }
-    @media (max-width: 992px) and (max-height: 720px) { #nav-menu { gap: 22px; } }
+    @media (max-width: 992px) and (max-height: 720px) { #nav-menu#nav-menu { gap: 12px; } #nav-menu#nav-menu a { font-size: 1.25rem; } #nav-menu#nav-menu .nav-areas a { font-size: 0.8rem; } }
 
     /* Modal */
     .consult-modal-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); z-index: 99999; }
@@ -414,6 +415,12 @@
       #nav-menu.open li:nth-child(7) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.38s; }
       #nav-menu.open li:nth-child(8) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.43s; }
       #nav-menu.open li:nth-child(9) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.48s; }
+      #nav-menu { overflow-y: auto; justify-content: safe center; }
+      #nav-menu.open li:nth-child(10) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.53s; }
+      #nav-menu .nav-areas { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      #nav-menu .nav-areas span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(167,109,69,0.7); font-weight: 500; }
+      #nav-menu .nav-areas div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; max-width: 300px; }
+      #nav-menu .nav-areas a { font-size: 0.82rem; font-weight: 300; letter-spacing: 0.3px; }
       #nav-menu a { font-size: 1.5rem; font-weight: 300; color: #fff; text-decoration: none; letter-spacing: 1px; transition: color 0.3s; display: block; }
       #nav-menu a:hover, #nav-menu a.active { color: #A76D45; }
       #nav-menu .btn-consult { margin-top: 8px; padding: 14px 40px; font-size: 1rem; }
@@ -556,6 +563,20 @@
     .sv-list li::before { content: '—'; color: var(--bronze); flex-shrink: 0; }
     .sv-closing { font-size: 0.86rem; color: rgba(255,255,255,0.65); font-weight: 300; }
     .sv-closing strong { color: var(--bronze); font-weight: 600; }
+    .sv-prov, .sv-faq { margin-top: 56px; }
+    .sv-prov h2, .sv-faq h2 { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: #A76D45; font-weight: 600; margin-bottom: 16px; }
+    .sv-prov p { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 16px; max-width: 760px; }
+    .sv-prov-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sv-prov-links a { font-size: 0.82rem; color: #fff; text-decoration: none; border: 1px solid rgba(167,109,69,0.4); border-radius: 20px; padding: 8px 16px; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+    .sv-prov-links a:hover { color: #D59469; border-color: #D59469; background: rgba(167,109,69,0.1); }
+    .sv-faq details { border-top: 1px solid rgba(167,109,69,0.18); }
+    .sv-faq details:last-of-type { border-bottom: 1px solid rgba(167,109,69,0.18); }
+    .sv-faq summary { cursor: pointer; padding: 18px 4px; font-size: 1rem; font-weight: 500; color: #fff; list-style: none; line-height: 1.4; }
+    .sv-faq summary::-webkit-details-marker { display: none; }
+    .sv-faq summary:hover { color: #D59469; }
+    .sv-faq details[open] summary { color: #D59469; }
+    .sv-faq details p { font-size: 0.93rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.75; padding: 0 4px 20px; max-width: 780px; }
+    .sv-faq details a { color: #D59469; }
     .sv-cta { text-align: center; margin-top: 56px; padding: 40px; background: var(--card-bg); border-radius: 10px; }
     .sv-cta p { font-size: 1.05rem; font-weight: 300; margin-bottom: 22px; }
     @media (max-width: 600px) {
@@ -640,6 +661,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </li>
+        <li class="nav-areas"><span>Areas we serve</span><div><a href="/bookkeeping-manitoba">Manitoba</a><a href="/bookkeeping-alberta">Alberta</a><a href="/bookkeeping-ontario">Ontario</a><a href="/bookkeeping-british-columbia">British Columbia</a><a href="/bookkeeping-saskatchewan">Saskatchewan</a></div></li>
       </ul>
     </nav>
   </div>
@@ -651,8 +673,8 @@
     <div class="page-label">Services</div>
 
     <div class="sv-hero">
-      <h1 class="page-title">Bookkeeping services built <strong>around your business.</strong></h1>
-      <p class="page-sub">From day-to-day bookkeeping to year-end support — here's everything we handle, and what's included in each service.</p>
+      <h1 class="page-title">Bookkeeping services for <strong>Canadian businesses.</strong></h1>
+      <p class="page-sub">Online monthly bookkeeping, payroll support, GST/HST and PST filing preparation, catch-up cleanup and year-end support for businesses across Canada. Here's everything we handle, and what's included in each service. See <a href="/pricing" style="color:#D59469">pricing</a> for packages and rates.</p>
     </div>
 
     <div class="sv-item open" id="monthly-bookkeeping">
@@ -957,6 +979,21 @@
       </div>
     </div>
 
+
+    <section class="sv-prov" aria-labelledby="sv-prov-title">
+      <h2 id="sv-prov-title">By province</h2>
+      <p>B-Stage works online with businesses in every province. Each province has its own sales tax rules, so we keep a short guide for the places we hear about most.</p>
+      <div class="sv-prov-links"><a href="/bookkeeping-manitoba">Manitoba</a><a href="/bookkeeping-alberta">Alberta</a><a href="/bookkeeping-ontario">Ontario</a><a href="/bookkeeping-british-columbia">British Columbia</a><a href="/bookkeeping-saskatchewan">Saskatchewan</a></div>
+    </section>
+
+    <section class="sv-faq" aria-labelledby="sv-faq-title">
+      <h2 id="sv-faq-title">Quick answers</h2>
+      <details><summary>Are you a CPA firm?</summary><p>No. B-Stage provides bookkeeping and operational financial support. We are not a CPA firm and do not provide audits, legal advice or tax advice. When a question needs a CPA or a lawyer, we say so and give them clean records to work from.</p></details>
+      <details><summary>How much does bookkeeping cost?</summary><p>Monthly packages start at C$250 per month, with Growth at C$450 and Scale at C$800. Catch-Up &amp; Cleanup, Year-End Preparation, payroll and filing support are priced separately. See the <a href="/pricing">pricing page</a> for current rates. Prices are in CAD and do not include applicable taxes.</p></details>
+      <details><summary>Do you work with QuickBooks and Xero?</summary><p>Yes, both. We can maintain your existing file or help you set one up. QuickBooks / Xero Setup starts from C$350.</p></details>
+      <details><summary>Can you work with businesses in any province?</summary><p>Yes. The service is online and available across Canada. See the guides above for how sales taxes differ by province, and the <a href="/faq">FAQ</a> for more answers.</p></details>
+    </section>
+
     <div class="sv-cta">
       <p>Not sure which services your business needs?</p>
       <button class="btn-consult" onclick="openConsultModal()" aria-label="Book a free consultation">Book a Free Consultation</button>
@@ -1004,7 +1041,7 @@
             <a href="/blog" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Blog</a>
             <a href="/faq" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">FAQ</a>
             <a href="/#contacts" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Contacts</a>
-          </nav>
+          </nav><div class="footer-areas" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:6px;"><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(167,109,69,0.6);font-weight:500;">Areas we serve</span><nav style="display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;" aria-label="Areas we serve"><a href="/bookkeeping-manitoba" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Manitoba</a><a href="/bookkeeping-alberta" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Alberta</a><a href="/bookkeeping-ontario" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Ontario</a><a href="/bookkeeping-british-columbia" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">British Columbia</a><a href="/bookkeeping-saskatchewan" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Saskatchewan</a></nav></div>
         </div>
       </div>
     </div>

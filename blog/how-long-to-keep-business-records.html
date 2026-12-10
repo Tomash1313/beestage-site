@@ -281,6 +281,7 @@
 
     /* ── Social icons inside the mobile burger menu (hidden on desktop header) ── */
     .nav-social { display: none; }
+    .nav-areas { display: none; }
     @media (max-width: 992px) {
       #nav-menu .nav-social { display: flex; gap: 16px; justify-content: center; }
       #nav-menu .nav-social a {
@@ -293,7 +294,7 @@
       #nav-menu .nav-social a:hover, #nav-menu .nav-social a:active { color: #D59469; border-color: #D59469; background: rgba(167,109,69,0.12); }
       #nav-menu .nav-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     }
-    @media (max-width: 992px) and (max-height: 720px) { #nav-menu { gap: 22px; } }
+    @media (max-width: 992px) and (max-height: 720px) { #nav-menu#nav-menu { gap: 12px; } #nav-menu#nav-menu a { font-size: 1.25rem; } #nav-menu#nav-menu .nav-areas a { font-size: 0.8rem; } }
 
     /* ── Modal ── */
     .consult-modal-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); z-index: 99999; }
@@ -345,6 +346,12 @@
       #nav-menu.open li:nth-child(7) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.38s; }
       #nav-menu.open li:nth-child(8) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.43s; }
       #nav-menu.open li:nth-child(9) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.48s; }
+      #nav-menu { overflow-y: auto; justify-content: safe center; }
+      #nav-menu.open li:nth-child(10) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.53s; }
+      #nav-menu .nav-areas { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      #nav-menu .nav-areas span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(167,109,69,0.7); font-weight: 500; }
+      #nav-menu .nav-areas div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; max-width: 300px; }
+      #nav-menu .nav-areas a { font-size: 0.82rem; font-weight: 300; letter-spacing: 0.3px; }
       #nav-menu a { font-size: 1.5rem; font-weight: 300; color: #fff; text-decoration: none; letter-spacing: 1px; transition: color 0.3s; display: block; }
       #nav-menu a:hover, #nav-menu a.active { color: #A76D45; }
       #nav-menu .btn-consult { margin-top: 8px; padding: 14px 40px; font-size: 1rem; }
@@ -545,6 +552,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </li>
+        <li class="nav-areas"><span>Areas we serve</span><div><a href="/bookkeeping-manitoba">Manitoba</a><a href="/bookkeeping-alberta">Alberta</a><a href="/bookkeeping-ontario">Ontario</a><a href="/bookkeeping-british-columbia">British Columbia</a><a href="/bookkeeping-saskatchewan">Saskatchewan</a></div></li>
       </ul>
     </nav>
   </div>
@@ -611,7 +619,7 @@
             <a href="/blog" style="color:#A76D45;text-decoration:none;font-size:0.85rem;">Blog</a>
             <a href="/faq" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">FAQ</a>
             <a href="/#contacts" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Contacts</a>
-          </nav>
+          </nav><div class="footer-areas" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:6px;"><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(167,109,69,0.6);font-weight:500;">Areas we serve</span><nav style="display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;" aria-label="Areas we serve"><a href="/bookkeeping-manitoba" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Manitoba</a><a href="/bookkeeping-alberta" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Alberta</a><a href="/bookkeeping-ontario" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Ontario</a><a href="/bookkeeping-british-columbia" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">British Columbia</a><a href="/bookkeeping-saskatchewan" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Saskatchewan</a></nav></div>
         </div>
       </div>
     </div>

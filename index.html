@@ -817,12 +817,24 @@ nav a.active { color: var(--bronze); }
   #nav-menu.open li:nth-child(9) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.48s; }
       #nav-menu { overflow-y: auto; justify-content: safe center; }
       #nav-menu.open li:nth-child(10) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.53s; }
+      #nav-menu.open li:nth-child(11) { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; transition-delay: 0.58s; }
       #nav-menu .nav-areas { display: flex; flex-direction: column; align-items: center; gap: 8px; }
       #nav-menu .nav-areas span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(167,109,69,0.7); font-weight: 500; }
       #nav-menu .nav-areas div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; max-width: 300px; }
       #nav-menu .nav-areas a { font-size: 0.82rem; font-weight: 300; letter-spacing: 0.3px; }
 }
-</style>
+
+    .who-we { padding: 8px 0 56px; }
+    .who-we h2 { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: #A76D45; font-weight: 600; margin-bottom: 16px; }
+    .who-we p { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 16px; max-width: 760px; }
+    .who-we-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .who-we-links a { font-size: 0.82rem; color: #fff; text-decoration: none; border: 1px solid rgba(167,109,69,0.4); border-radius: 20px; padding: 8px 16px; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+    .who-we-links a:hover { color: #D59469; border-color: #D59469; background: rgba(167,109,69,0.1); }
+      /* desktop nav: room for the Industries item */
+    @media (min-width:993px){nav ul{gap:22px!important}.nav-wrapper nav ul .btn-consult{white-space:nowrap}}
+    @media (min-width:993px) and (max-width:1120px){nav ul{gap:14px!important}nav ul a{font-size:.9rem}.nav-wrapper nav ul .btn-consult{font-size:.78rem;padding:9px 12px}}
+    @media (max-width:992px) and (min-height:721px){#nav-menu#nav-menu{gap:26px}}
+  </style>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -879,6 +891,7 @@ nav a.active { color: var(--bronze); }
       <ul id="nav-menu">
         <li><a href="/" id="nav-home" class="active">Home</a></li>
         <li><a href="/services" id="nav-services">Services</a></li>
+        <li><a href="/industries">Industries</a></li>
         <li><a href="/#approach" id="nav-approach">Approach</a></li>
         <li><a href="/pricing" id="nav-pricing">Pricing</a></li>
         <li class="nav-dropdown">
@@ -1169,6 +1182,8 @@ nav a.active { color: var(--bronze); }
   </div>
 </section>
 
+<section class="who-we" aria-labelledby="who-we-title"><div class="container"><h2 id="who-we-title">Who we work with</h2><p>Every kind of business leaves a different paper trail. Pick your industry to see what we handle for it.</p><div class="who-we-links"><a href="/bookkeeping-for-contractors">Contractors and trades</a><a href="/bookkeeping-for-truckers">Truckers and owner-operators</a><a href="/bookkeeping-for-rideshare-delivery-drivers">Rideshare and delivery drivers</a><a href="/bookkeeping-for-self-employed">Self-employed and sole proprietors</a><a href="/bookkeeping-for-new-corporations">New corporations</a><a href="/bookkeeping-for-landlords-real-estate">Landlords and real estate</a><a href="/bookkeeping-for-private-practices">Private practices</a><a href="/bookkeeping-for-coaches-online-business">Coaches and online businesses</a></div></div></section>
+
 <!-- Approach -->
 <section class="approach-section" id="approach">
   <div class="container">
@@ -1372,7 +1387,7 @@ nav a.active { color: var(--bronze); }
             <a href="/blog" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Blog</a>
             <a href="/faq" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">FAQ</a>
             <a href="#contacts" style="color:#fff;text-decoration:none;font-size:0.85rem;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Contacts</a>
-          </nav><div class="footer-areas" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:6px;"><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(167,109,69,0.6);font-weight:500;">Areas we serve</span><nav style="display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;" aria-label="Areas we serve"><a href="/bookkeeping-british-columbia" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">British Columbia</a><a href="/bookkeeping-alberta" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Alberta</a><a href="/bookkeeping-saskatchewan" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Saskatchewan</a><a href="/bookkeeping-manitoba" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Manitoba</a><a href="/bookkeeping-ontario" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Ontario</a></nav></div>
+          </nav><div class="footer-areas" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:6px;"><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(167,109,69,0.6);font-weight:500;">Areas we serve</span><nav style="display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;" aria-label="Areas we serve"><a href="/bookkeeping-british-columbia" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">British Columbia</a><a href="/bookkeeping-alberta" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Alberta</a><a href="/bookkeeping-saskatchewan" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Saskatchewan</a><a href="/bookkeeping-manitoba" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Manitoba</a><a href="/bookkeeping-ontario" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Ontario</a></nav></div><div class="footer-industries" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:10px;"><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(167,109,69,0.6);font-weight:500;">Industries</span><nav style="display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:flex-end;max-width:640px;" aria-label="Industries"><a href="/bookkeeping-for-contractors" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Contractors</a><a href="/bookkeeping-for-truckers" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Truckers</a><a href="/bookkeeping-for-rideshare-delivery-drivers" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Rideshare & delivery</a><a href="/bookkeeping-for-self-employed" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Self-employed</a><a href="/bookkeeping-for-new-corporations" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">New corporations</a><a href="/bookkeeping-for-landlords-real-estate" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Landlords & real estate</a><a href="/bookkeeping-for-private-practices" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Private practices</a><a href="/bookkeeping-for-coaches-online-business" style="color:#fff;text-decoration:none;font-size:0.78rem;font-weight:300;transition:color 0.3s;" onmouseover="this.style.color='#A76D45'" onmouseout="this.style.color='#fff'">Coaches & online business</a></nav></div>
         </div>
       </div>
     </div>

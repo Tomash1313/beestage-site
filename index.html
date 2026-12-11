@@ -824,6 +824,17 @@ nav a.active { color: var(--bronze); }
       #nav-menu .nav-areas a { font-size: 0.82rem; font-weight: 300; letter-spacing: 0.3px; }
 }
 
+    /* home faq */
+    .home-faq { padding: 8px 0 56px; }
+    .home-faq h2 { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: #A76D45; font-weight: 600; margin-bottom: 16px; }
+    .home-faq details { border-top: 1px solid rgba(167,109,69,0.18); }
+    .home-faq details:last-of-type { border-bottom: 1px solid rgba(167,109,69,0.18); }
+    .home-faq summary { cursor: pointer; padding: 18px 4px; font-size: 1rem; font-weight: 500; color: #fff; list-style: none; line-height: 1.4; }
+    .home-faq summary::-webkit-details-marker { display: none; }
+    .home-faq summary:hover, .home-faq details[open] summary { color: #D59469; }
+    .home-faq details p { font-size: 0.93rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.75; padding: 0 4px 20px; max-width: 780px; }
+    .home-faq details a, .home-faq-all { color: #D59469; }
+    .home-faq-all { display: inline-block; margin-top: 18px; font-size: 0.9rem; text-decoration: none; border-bottom: 1px solid rgba(213,148,105,0.5); }
     .who-we { padding: 8px 0 56px; }
     .who-we h2 { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: #A76D45; font-weight: 600; margin-bottom: 16px; }
     .who-we p { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 16px; max-width: 760px; }
@@ -1345,6 +1356,14 @@ nav a.active { color: var(--bronze); }
 
   </div>
 </section>
+
+<section class="home-faq" id="faq" aria-labelledby="home-faq-title"><div class="container"><h2 id="home-faq-title">Quick answers</h2>
+<details><summary>What services does B-Stage provide?</summary><p>We provide monthly bookkeeping, bank and credit card reconciliation, financial reporting, payroll support, GST/HST and PST filing support, catch-up and cleanup bookkeeping, and QuickBooks and Xero setup. Services can be bought as a monthly package or as a standalone engagement. See the <a href="/services">services page</a> for details.</p></details>
+<details><summary>Who do you work with?</summary><p>We work with Canadian small businesses, corporations, sole proprietors, self-employed professionals, contractors, nonprofit organizations and individuals. You can also browse <a href="/industries">bookkeeping by industry</a>.</p></details>
+<details><summary>How do I get started?</summary><p>It starts with a short consultation or a written description of your needs. We review your current setup, identify any missing information, recommend a service or package, and confirm the scope and price in writing. We do not begin chargeable work until that is agreed.</p></details>
+<details><summary>Can I purchase only one service?</summary><p>Yes. Many services are available separately, including cleanup, payroll support, GST/HST or PST filing support, year-end preparation, QuickBooks or Xero setup and financial reporting. Standalone services have a defined scope and are quoted before work begins.</p></details>
+<details><summary>How do I know which package I need?</summary><p>It depends on your transaction volume, number of bank and credit card accounts, payroll, sales-tax obligations, reporting needs and the condition of your books. If no standard package fits, we can prepare a custom plan with only the services you need. Compare the options on the <a href="/pricing">pricing page</a>.</p></details>
+<a class="home-faq-all" href="/faq">See all questions</a></div></section>
 
 </main>
 

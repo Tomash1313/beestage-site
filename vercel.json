@@ -1,3 +1,10 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/holiday-parties-gifts-and-your-books",
+      "destination": "/blog/holiday-parties-gifts-and-your-books",
+      "permanent": true
+    }
+  ]
 }

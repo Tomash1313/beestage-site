@@ -51,3 +51,14 @@
   var imgs = document.querySelectorAll('.logo img[src="/logo.webp"]');
   for (var j = 0; j < imgs.length; j++) imgs[j].src = P + pick + '.webp';
 })();
+
+
+/* Load anonymous consultation-form funnel tracking on site pages. */
+(function () {
+  if (document.getElementById("form-analytics-script")) return;
+  var script = document.createElement("script");
+  script.id = "form-analytics-script";
+  script.src = "/form-analytics.js";
+  script.async = true;
+  document.head.appendChild(script);
+})();

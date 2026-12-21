@@ -91,6 +91,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://beestage.ca/tools</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beestage.ca/tools/tax-season-checklist</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://beestage.ca/blog/ontario-hst-small-business</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>

@@ -276,6 +276,7 @@ function build_(s) {
   let total = 0, done = 0;
   groups.forEach(function (g) { g.items.forEach(function (id) { total++; if (s.ticks[id]) done++; }); });
   const B = '#A76D45', BL = '#D59469', DK = '#7A4526';
+  const openUrl = TOOL_URL + '?t=' + (s.type === 'corp' ? 'corp' : 'sole') + '&e=' + (s.emp ? '1' : '0') + '&d=' + Object.keys(s.ticks).filter(function (k) { return s.ticks[k] === true && /^[a-z][0-9]{1,2}$/.test(k); }).join(',') + '&utm_source=email&utm_medium=checklist_copy&utm_campaign=tax_checklist';
   let h = '';
   const BG = '#0b0b0c', CARD = '#121214', TX = '#f4efeb', SUB = '#c9bdb3', LINE = '#3a2a1f';
   const tdc = function (extra) { return 'bgcolor="' + CARD + '" style="background:' + CARD + ';' + extra + '"'; };
@@ -308,7 +309,7 @@ function build_(s) {
     h += '<tr><td style="padding:7px 0;font-size:13px;color:' + TX + ';border-bottom:1px solid ' + LINE + ';">' + esc_(r[0]) + '</td>' + r[1].map(function (v) { return '<td align="center" style="padding:7px 4px;font-size:15px;font-weight:bold;border-bottom:1px solid ' + LINE + ';color:' + (v ? BL : '#5a4a3f') + ';">' + (v ? '&#10003;' : '&ndash;') + '</td>'; }).join('') + '</tr>';
   });
   h += '</table></td></tr>';
-  h += '<tr><td align="center" ' + tdc('padding:30px 28px 8px;') + '><a href="' + TOOL_URL + '" style="display:inline-block;background:' + B + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 24px;border-radius:6px;">Open the interactive checklist</a></td></tr>';
+  h += '<tr><td align="center" ' + tdc('padding:30px 28px 8px;') + '><a href="' + esc_(openUrl) + '" style="display:inline-block;background:' + B + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 24px;border-radius:6px;">Open the interactive checklist</a></td></tr>';
   h += '<tr><td ' + tdc('padding:22px 28px 6px;') + '><p style="margin:0 0 10px;font-size:14px;line-height:21px;color:' + TX + ';">B-Stage Bookkeeping works with small businesses across Canada: books that are reconciled, categorized and ready when your tax preparer asks for them.</p>';
   h += '<p style="margin:0;font-size:14px;line-height:21px;color:' + TX + ';">If you would like a hand getting there, just reply to this email.</p></td></tr>';
   h += '<tr><td ' + tdc('padding:18px 28px 28px;') + '><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="font-size:14px;line-height:22px;color:' + TX + ';padding-right:28px;">Kind regards,<br><b style="color:#ffffff;">B-Stage Bookkeeping Inc. Team</b><br><a href="mailto:hello@beestage.ca" style="color:' + BL + ';text-decoration:none;">hello@beestage.ca</a><br><a href="tel:+12048921309" style="color:' + BL + ';text-decoration:none;">(204) 892-1309</a><br><a href="https://beestage.ca" style="color:' + BL + ';text-decoration:none;">beestage.ca</a></td>';
@@ -325,7 +326,7 @@ function build_(s) {
   D.dates.forEach(function (r) { t += '- ' + r[0] + ': ' + r[1] + '\n'; });
   t += D.datesNote + '\n\nWHO DOES WHAT (' + D.whoCols.join(' / ') + ')\n';
   D.who.forEach(function (r) { t += '- ' + r[0] + ': ' + r[1].map(function (v, i) { return v ? D.whoCols[i] : ''; }).filter(Boolean).join(', ') + '\n'; });
-  t += '\nOpen the interactive checklist: ' + TOOL_URL + '\n\n' + SIGNATURE_LINES.join('\n') + '\n\nYou are receiving this because you asked for a copy of this checklist at beestage.ca. Privacy Policy: https://beestage.ca/privacy-policy\n';
+  t += '\nOpen the interactive checklist: ' + openUrl + '\n\n' + SIGNATURE_LINES.join('\n') + '\n\nYou are receiving this because you asked for a copy of this checklist at beestage.ca. Privacy Policy: https://beestage.ca/privacy-policy\n';
   return { html: h, text: t };
 }
 

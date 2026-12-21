@@ -1101,6 +1101,15 @@ function smoothScrollTop() { smoothScrollToY(0, 700); }
     try { if (store) store.setItem(KEY, JSON.stringify(state)); } catch (e) { }
   }
   var state = readState();
+  (function applyLink() {
+    var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!q.has('t') && !q.has('d')) return;
+    var ticks = {};
+    (q.get('d') || '').split(',').forEach(function (id) { if (/^[a-z][0-9]{1,2}$/.test(id)) ticks[id] = true; });
+    state = { type: q.get('t') === 'corp' ? 'corp' : 'sole', emp: q.get('e') === '1', ticks: ticks };
+    writeState();
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
+  })();
 
   var $ = function (sel, ctx) { return (ctx || root).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || root).querySelectorAll(sel)); };

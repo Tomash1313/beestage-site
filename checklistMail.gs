@@ -278,14 +278,14 @@ function build_(s) {
   const B = '#A76D45', BL = '#D59469', DK = '#7A4526';
   const openUrl = TOOL_URL + '?t=' + (s.type === 'corp' ? 'corp' : 'sole') + '&e=' + (s.emp ? '1' : '0') + '&d=' + Object.keys(s.ticks).filter(function (k) { return s.ticks[k] === true && /^[a-z][0-9]{1,2}$/.test(k); }).join(',') + '&utm_source=email&utm_medium=checklist_copy&utm_campaign=tax_checklist';
   let h = '';
-  const BG = '#0b0b0c', CARD = '#121214', TX = '#f4efeb', SUB = '#c9bdb3', LINE = '#3a2a1f';
+  const BG = '#0b0b0c', CARD = '#121214', TX = '#c9bdb3', SUB = '#c9bdb3', LINE = '#3a2a1f';
   const tdc = function (extra) { return 'bgcolor="' + CARD + '" style="background:' + CARD + ';background-image:linear-gradient(' + CARD + ',' + CARD + ');' + extra + '"'; };
   h += '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>:root{color-scheme:dark;supported-color-schemes:dark;}body{background:#0b0b0c;}</style>';
   h += '<div style="margin:0;padding:0;background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');color:' + TX + ';">';
   h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' + BG + '" style="background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');"><tr><td align="center" bgcolor="' + BG + '" style="background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');padding:24px 10px;">';
   h += '<table role="presentation" width="720" cellpadding="0" cellspacing="0" bgcolor="' + CARD + '" style="width:100%;max-width:720px;background:' + CARD + ';background-image:linear-gradient(' + CARD + ',' + CARD + ');border:1px solid ' + LINE + ';font-family:Arial,Helvetica,sans-serif;color:' + TX + ';">';
   h += '<tr><td bgcolor="' + BG + '" style="background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');padding:18px 28px;border-bottom:3px solid ' + B + ';"><a href="https://beestage.ca" style="text-decoration:none;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img src="' + LOGO_URL + '" alt="B-Stage Bookkeeping" width="56" style="display:block;border:0;width:56px;height:auto;"></td><td valign="middle" style="padding-left:14px;font-family:Arial,Helvetica,sans-serif;"><span style="font-size:20px;font-weight:bold;letter-spacing:2px;color:' + B + ';">B-STAGE</span><br><span style="font-size:11px;letter-spacing:3px;color:' + BL + ';">BOOKKEEPING</span></td></tr></table></a></td></tr>';
-  h += '<tr><td ' + tdc('padding:28px 28px 8px;') + '><h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;color:#ffffff;">Your Tax Season Bookkeeping Checklist</h1>';
+  h += '<tr><td ' + tdc('padding:28px 28px 8px;') + '><h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;color:' + BL + ';">Your Tax Season Bookkeeping Checklist</h1>';
   h += '<p style="margin:0 0 4px;font-size:14px;color:' + SUB + ';">For: ' + esc_(profileLabel_(s)) + '</p>';
   h += '<p style="margin:0;font-size:15px;font-weight:bold;color:' + BL + ';">' + done + ' of ' + total + ' done</p></td></tr>';
   groups.forEach(function (g) {
@@ -295,7 +295,7 @@ function build_(s) {
       const on = s.ticks[id] === true;
       const box = '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="18" height="18" align="center" valign="middle" ' + (on ? 'bgcolor="' + B + '"' : 'bgcolor="' + CARD + '"') + ' style="width:18px;height:18px;border:2px solid ' + B + ';background:' + (on ? B : CARD) + ';background-image:linear-gradient(' + (on ? B : CARD) + ',' + (on ? B : CARD) + ');color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;">' + (on ? '&#10003;' : '&nbsp;') + '</td></tr></table>';
       h += '<tr><td width="32" valign="top" style="padding:6px 0;">' + box + '</td>';
-      h += '<td valign="top" style="padding:6px 0;font-size:14px;line-height:22px;color:' + (on ? SUB : TX) + ';' + (on ? 'text-decoration:line-through;' : '') + '">' + esc_(D.items[id]) + '</td></tr>';
+      h += '<td valign="top" style="padding:6px 0;font-size:14px;line-height:22px;color:' + (on ? '#9a8c80' : TX) + ';' + (on ? 'text-decoration:line-through;' : '') + '">' + esc_(D.items[id]) + '</td></tr>';
     });
     h += '</table></td></tr>';
   });
@@ -313,18 +313,10 @@ function build_(s) {
   h += '<tr><td align="center" ' + tdc('padding:30px 28px 8px;') + '><a href="' + esc_(openUrl) + '" style="display:inline-block;background:' + B + ';background-image:linear-gradient(' + B + ',' + B + ');color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 24px;border-radius:6px;">Open the interactive checklist</a></td></tr>';
   h += '<tr><td ' + tdc('padding:22px 28px 6px;') + '><p style="margin:0 0 10px;font-size:14px;line-height:21px;color:' + TX + ';">B-Stage Bookkeeping works with small businesses across Canada: books that are reconciled, categorized and ready when your tax preparer asks for them.</p>';
   h += '<p style="margin:0;font-size:14px;line-height:21px;color:' + TX + ';">If you would like a hand getting there, just reply to this email.</p></td></tr>';
-  h += '<tr><td ' + tdc('padding:18px 28px 28px;') + '><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="font-size:14px;line-height:22px;color:' + TX + ';padding-right:28px;">Kind regards,<br><b style="color:#ffffff;">B-Stage Bookkeeping Inc. Team</b><br><a href="mailto:hello@beestage.ca" style="color:' + BL + ';text-decoration:none;">hello@beestage.ca</a><br><a href="tel:+12048921309" style="color:' + BL + ';text-decoration:none;">(204) 892-1309</a><br><a href="https://beestage.ca" style="color:' + BL + ';text-decoration:none;">beestage.ca</a></td>';
+  h += '<tr><td ' + tdc('padding:18px 28px 28px;') + '><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="font-size:14px;line-height:22px;color:' + TX + ';padding-right:28px;">Kind regards,<br><b style="color:' + TX + ';">B-Stage Bookkeeping Inc. Team</b><br><a href="mailto:hello@beestage.ca" style="color:' + BL + ';text-decoration:none;">hello@beestage.ca</a><br><a href="tel:+12048921309" style="color:' + BL + ';text-decoration:none;">(204) 892-1309</a><br><a href="https://beestage.ca" style="color:' + BL + ';text-decoration:none;">beestage.ca</a></td>';
   h += '<td valign="middle"><a href="https://beestage.ca"><img src="' + SIG_LOGO_URL + '" alt="B-Stage Bookkeeping" width="130" style="display:block;border:0;width:130px;height:auto;"></a></td></tr></table></td></tr>';
   h += '<tr><td bgcolor="' + BG + '" style="background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');padding:14px 28px;font-size:11px;line-height:16px;color:' + SUB + ';border-top:1px solid ' + LINE + ';">You are receiving this because you asked for a copy of this checklist at beestage.ca. Your email address is used only by B-Stage Bookkeeping. Privacy Policy: <a href="https://beestage.ca/privacy-policy" style="color:' + BL + ';">beestage.ca/privacy-policy</a></td></tr>';
   h += '</table></td></tr></table></div>';
-
-  // Gmail dark mode recolours text; fill the letters with a gradient of the same colour so it is left alone.
-  h = h.replace(/style="([^"]*)"/g, function (m, st) {
-    if (st.indexOf('background') >= 0) return m;
-    const c = /(?:^|;)color:(#[0-9a-fA-F]{6})/.exec(st);
-    if (!c) return m;
-    return 'style="' + st + ';background-image:linear-gradient(' + c[1] + ',' + c[1] + ');-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;"';
-  });
 
   let t = 'Your Tax Season Bookkeeping Checklist\nFor: ' + profileLabel_(s) + '\n' + done + ' of ' + total + ' done\n';
   groups.forEach(function (g) {

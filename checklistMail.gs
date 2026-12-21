@@ -21,6 +21,7 @@
  */
 const TOOL_URL = 'https://beestage.ca/tools/tax-season-checklist';
 const LOGO_URL = 'https://beestage.ca/logo.png';
+const SIG_LOGO_URL = 'https://beestage.ca/email-logo.png';
 const SENDER_NAME = 'B-Stage Bookkeeping';
 const REPLY_TO = 'hello@beestage.ca';
 const SHEET_TITLE = 'B-Stage Checklist Emails';
@@ -196,8 +197,10 @@ const D = {
 
 /** Signature shown at the bottom of the email. Edit the lines here if you want it changed. */
 const SIGNATURE_LINES = [
-  'B-Stage Bookkeeping',
-  'hello@beestage.ca  |  (204) 892-1309',
+  'Kind regards,',
+  'B-Stage Bookkeeping Inc. Team',
+  'hello@beestage.ca',
+  '(204) 892-1309',
   'beestage.ca'
 ];
 
@@ -274,41 +277,43 @@ function build_(s) {
   groups.forEach(function (g) { g.items.forEach(function (id) { total++; if (s.ticks[id]) done++; }); });
   const B = '#A76D45', BL = '#D59469', DK = '#7A4526';
   let h = '';
-  h += '<div style="margin:0;padding:0;background:#f4f1ee;">';
-  h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ee;"><tr><td align="center" style="padding:24px 12px;">';
-  h += '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#222;">';
-  h += '<tr><td style="background:#0b0b0c;padding:16px 24px;border-bottom:3px solid ' + B + ';"><a href="https://beestage.ca" style="text-decoration:none;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img src="' + LOGO_URL + '" alt="" width="52" style="display:block;border:0;width:52px;height:auto;"></td><td valign="middle" style="padding-left:12px;font-family:Arial,Helvetica,sans-serif;"><span style="font-size:20px;font-weight:bold;letter-spacing:2px;color:' + B + ';">B-STAGE</span><br><span style="font-size:11px;letter-spacing:3px;color:' + BL + ';">BOOKKEEPING</span></td></tr></table></a></td></tr>';
-  h += '<tr><td style="padding:26px 24px 8px;"><h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;color:#111;">Your Tax Season Bookkeeping Checklist</h1>';
-  h += '<p style="margin:0 0 4px;font-size:14px;color:#555;">For: ' + esc_(profileLabel_(s)) + '</p>';
-  h += '<p style="margin:0;font-size:15px;font-weight:bold;color:' + DK + ';">' + done + ' of ' + total + ' done</p></td></tr>';
+  const BG = '#0b0b0c', CARD = '#121214', TX = '#f4efeb', SUB = '#c9bdb3', LINE = '#3a2a1f';
+  const tdc = function (extra) { return 'bgcolor="' + CARD + '" style="background:' + CARD + ';' + extra + '"'; };
+  h += '<div style="margin:0;padding:0;background:' + BG + ';color:' + TX + ';">';
+  h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' + BG + '" style="background:' + BG + ';"><tr><td align="center" bgcolor="' + BG + '" style="background:' + BG + ';padding:24px 10px;">';
+  h += '<table role="presentation" width="720" cellpadding="0" cellspacing="0" bgcolor="' + CARD + '" style="width:100%;max-width:720px;background:' + CARD + ';border:1px solid ' + LINE + ';font-family:Arial,Helvetica,sans-serif;color:' + TX + ';">';
+  h += '<tr><td bgcolor="' + BG + '" style="background:' + BG + ';padding:18px 28px;border-bottom:3px solid ' + B + ';"><a href="https://beestage.ca" style="text-decoration:none;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img src="' + LOGO_URL + '" alt="B-Stage Bookkeeping" width="56" style="display:block;border:0;width:56px;height:auto;"></td><td valign="middle" style="padding-left:14px;font-family:Arial,Helvetica,sans-serif;"><span style="font-size:20px;font-weight:bold;letter-spacing:2px;color:' + B + ';">B-STAGE</span><br><span style="font-size:11px;letter-spacing:3px;color:' + BL + ';">BOOKKEEPING</span></td></tr></table></a></td></tr>';
+  h += '<tr><td ' + tdc('padding:28px 28px 8px;') + '><h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;color:#ffffff;">Your Tax Season Bookkeeping Checklist</h1>';
+  h += '<p style="margin:0 0 4px;font-size:14px;color:' + SUB + ';">For: ' + esc_(profileLabel_(s)) + '</p>';
+  h += '<p style="margin:0;font-size:15px;font-weight:bold;color:' + BL + ';">' + done + ' of ' + total + ' done</p></td></tr>';
   groups.forEach(function (g) {
-    h += '<tr><td style="padding:18px 24px 0;"><h2 style="margin:0 0 8px;font-size:16px;color:' + DK + ';border-bottom:1px solid #e6d9cf;padding-bottom:6px;">' + esc_(g.title) + '</h2>';
+    h += '<tr><td ' + tdc('padding:20px 28px 0;') + '><h2 style="margin:0 0 8px;font-size:16px;color:' + BL + ';border-bottom:1px solid ' + LINE + ';padding-bottom:6px;">' + esc_(g.title) + '</h2>';
     h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
     g.items.forEach(function (id) {
       const on = s.ticks[id] === true;
-      h += '<tr><td width="28" valign="top" style="padding:5px 0;font-size:17px;line-height:20px;color:' + (on ? B : '#777') + ';">' + (on ? '&#9745;' : '&#9744;') + '</td>';
-      h += '<td valign="top" style="padding:5px 0;font-size:14px;line-height:20px;color:' + (on ? '#777' : '#222') + ';' + (on ? 'text-decoration:line-through;' : '') + '">' + esc_(D.items[id]) + '</td></tr>';
+      const box = '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="18" height="18" align="center" valign="middle" ' + (on ? 'bgcolor="' + B + '"' : 'bgcolor="' + CARD + '"') + ' style="width:18px;height:18px;border:2px solid ' + B + ';background:' + (on ? B : CARD) + ';color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;">' + (on ? '&#10003;' : '&nbsp;') + '</td></tr></table>';
+      h += '<tr><td width="32" valign="top" style="padding:6px 0;">' + box + '</td>';
+      h += '<td valign="top" style="padding:6px 0;font-size:14px;line-height:22px;color:' + (on ? SUB : TX) + ';' + (on ? 'text-decoration:line-through;' : '') + '">' + esc_(D.items[id]) + '</td></tr>';
     });
     h += '</table></td></tr>';
   });
-  h += '<tr><td style="padding:22px 24px 0;"><h2 style="margin:0 0 8px;font-size:16px;color:' + DK + ';border-bottom:1px solid #e6d9cf;padding-bottom:6px;">Key dates</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
+  h += '<tr><td ' + tdc('padding:24px 28px 0;') + '><h2 style="margin:0 0 8px;font-size:16px;color:' + BL + ';border-bottom:1px solid ' + LINE + ';padding-bottom:6px;">Key dates</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
   D.dates.forEach(function (r) {
-    h += '<tr><td valign="top" style="padding:6px 10px 6px 0;font-size:13px;line-height:18px;font-weight:bold;width:38%;border-bottom:1px solid #eee;">' + esc_(r[0]) + '</td><td valign="top" style="padding:6px 0;font-size:13px;line-height:18px;border-bottom:1px solid #eee;">' + esc_(r[1]) + '</td></tr>';
+    h += '<tr><td valign="top" style="padding:7px 12px 7px 0;font-size:13px;line-height:19px;font-weight:bold;width:34%;border-bottom:1px solid ' + LINE + ';color:' + TX + ';">' + esc_(r[0]) + '</td><td valign="top" style="padding:7px 0;font-size:13px;line-height:19px;border-bottom:1px solid ' + LINE + ';color:' + TX + ';">' + esc_(r[1]) + '</td></tr>';
   });
-  h += '</table><p style="margin:10px 0 0;font-size:12px;color:#666;">' + esc_(D.datesNote) + '</p></td></tr>';
-  h += '<tr><td style="padding:22px 24px 0;"><h2 style="margin:0 0 8px;font-size:16px;color:' + DK + ';border-bottom:1px solid #e6d9cf;padding-bottom:6px;">Who does what</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
-  h += '<tr><td style="padding:4px 0;font-size:11px;color:#777;text-transform:uppercase;">Task</td>' + D.whoCols.map(function (c) { return '<td align="center" style="padding:4px 4px;font-size:11px;color:#777;text-transform:uppercase;width:70px;">' + esc_(c) + '</td>'; }).join('') + '</tr>';
+  h += '</table><p style="margin:10px 0 0;font-size:12px;line-height:17px;color:' + SUB + ';">' + esc_(D.datesNote) + '</p></td></tr>';
+  h += '<tr><td ' + tdc('padding:24px 28px 0;') + '><h2 style="margin:0 0 8px;font-size:16px;color:' + BL + ';border-bottom:1px solid ' + LINE + ';padding-bottom:6px;">Who does what</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
+  h += '<tr><td style="padding:4px 0;font-size:11px;color:' + SUB + ';text-transform:uppercase;">Task</td>' + D.whoCols.map(function (c) { return '<td align="center" style="padding:4px 2px;font-size:10px;color:' + SUB + ';text-transform:uppercase;width:64px;">' + esc_(c) + '</td>'; }).join('') + '</tr>';
   D.who.forEach(function (r) {
-    h += '<tr><td style="padding:6px 0;font-size:13px;border-bottom:1px solid #eee;">' + esc_(r[0]) + '</td>' + r[1].map(function (v) { return '<td align="center" style="padding:6px 4px;font-size:14px;border-bottom:1px solid #eee;color:' + (v ? B : '#bbb') + ';">' + (v ? '&#10003;' : '&ndash;') + '</td>'; }).join('') + '</tr>';
+    h += '<tr><td style="padding:7px 0;font-size:13px;color:' + TX + ';border-bottom:1px solid ' + LINE + ';">' + esc_(r[0]) + '</td>' + r[1].map(function (v) { return '<td align="center" style="padding:7px 4px;font-size:15px;font-weight:bold;border-bottom:1px solid ' + LINE + ';color:' + (v ? BL : '#5a4a3f') + ';">' + (v ? '&#10003;' : '&ndash;') + '</td>'; }).join('') + '</tr>';
   });
   h += '</table></td></tr>';
-  h += '<tr><td align="center" style="padding:28px 24px 8px;"><a href="' + TOOL_URL + '" style="display:inline-block;background:' + B + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:6px;">Open the interactive checklist</a></td></tr>';
-  h += '<tr><td style="padding:22px 24px 6px;"><p style="margin:0 0 10px;font-size:14px;line-height:20px;color:#333;">B-Stage Bookkeeping works with small businesses across Canada: books that are reconciled, categorized and ready when your tax preparer asks for them.</p>';
-  h += '<p style="margin:0;font-size:14px;line-height:20px;color:#333;">If you would like a hand getting there, just reply to this email.</p></td></tr>';
-  h += '<tr><td style="padding:16px 24px 24px;"><table role="presentation" cellpadding="0" cellspacing="0" style="border-top:2px solid ' + B + ';"><tr><td style="padding-top:12px;font-size:13px;line-height:19px;color:#333;">';
-  h += SIGNATURE_LINES.map(function (l, i) { return i === 0 ? '<b>' + esc_(l) + '</b>' : esc_(l); }).join('<br>');
-  h += '</td></tr></table></td></tr>';
-  h += '<tr><td style="background:#f7f4f1;padding:14px 24px;font-size:11px;line-height:16px;color:#777;">You are receiving this because you asked for a copy of this checklist at beestage.ca. Your email address is used only by B-Stage Bookkeeping. Privacy Policy: https://beestage.ca/privacy-policy</td></tr>';
+  h += '<tr><td align="center" ' + tdc('padding:30px 28px 8px;') + '><a href="' + TOOL_URL + '" style="display:inline-block;background:' + B + ';color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:13px 24px;border-radius:6px;">Open the interactive checklist</a></td></tr>';
+  h += '<tr><td ' + tdc('padding:22px 28px 6px;') + '><p style="margin:0 0 10px;font-size:14px;line-height:21px;color:' + TX + ';">B-Stage Bookkeeping works with small businesses across Canada: books that are reconciled, categorized and ready when your tax preparer asks for them.</p>';
+  h += '<p style="margin:0;font-size:14px;line-height:21px;color:' + TX + ';">If you would like a hand getting there, just reply to this email.</p></td></tr>';
+  h += '<tr><td ' + tdc('padding:18px 28px 28px;') + '><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="font-size:14px;line-height:22px;color:' + TX + ';padding-right:28px;">Kind regards,<br><b style="color:#ffffff;">B-Stage Bookkeeping Inc. Team</b><br><a href="mailto:hello@beestage.ca" style="color:' + BL + ';text-decoration:none;">hello@beestage.ca</a><br><a href="tel:+12048921309" style="color:' + BL + ';text-decoration:none;">(204) 892-1309</a><br><a href="https://beestage.ca" style="color:' + BL + ';text-decoration:none;">beestage.ca</a></td>';
+  h += '<td valign="middle"><a href="https://beestage.ca"><img src="' + SIG_LOGO_URL + '" alt="B-Stage Bookkeeping" width="130" style="display:block;border:0;width:130px;height:auto;"></a></td></tr></table></td></tr>';
+  h += '<tr><td bgcolor="' + BG + '" style="background:' + BG + ';padding:14px 28px;font-size:11px;line-height:16px;color:' + SUB + ';border-top:1px solid ' + LINE + ';">You are receiving this because you asked for a copy of this checklist at beestage.ca. Your email address is used only by B-Stage Bookkeeping. Privacy Policy: <a href="https://beestage.ca/privacy-policy" style="color:' + BL + ';">beestage.ca/privacy-policy</a></td></tr>';
   h += '</table></td></tr></table></div>';
 
   let t = 'Your Tax Season Bookkeeping Checklist\nFor: ' + profileLabel_(s) + '\n' + done + ' of ' + total + ' done\n';

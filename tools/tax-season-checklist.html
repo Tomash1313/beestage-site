@@ -711,10 +711,6 @@
       <label for="tsc-consent">I agree that B-Stage Bookkeeping may email me a copy of this checklist.</label>
       <p class="tsc-err" id="tsc-consent-err" role="alert"></p>
     </div>
-    <div class="tsc-field tsc-consent">
-      <input type="checkbox" id="tsc-optin" name="optin">
-      <label for="tsc-optin">Optional: I would also like to receive occasional bookkeeping tips and updates from B-Stage Bookkeeping. I can unsubscribe at any time.</label>
-    </div>
     <button type="submit" class="tsc-btn tsc-primary" id="tsc-send">Send</button>
     <p class="tsc-status" id="tsc-mail-status" role="status"></p>
     <p class="tsc-privacy">We use your email to send this copy. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
@@ -1084,7 +1080,7 @@ function smoothScrollTop() { smoothScrollToY(0, 700); }
   'use strict';
   /* "Email me a copy" is wired to the Google Apps Script web app below.
      While the address is empty the form only shows a "coming soon" message. */
-  var TSC_ENDPOINT = '';
+  var TSC_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwH-i8nfg1_-BV1-xBLPueL0zuSZ9Ao4eE9e8Ts-4EqvHXgvRiy0eJYmja8viSZHr-E/exec';
 
   var root = document.getElementById('tsc');
   if (!root) return;
@@ -1163,7 +1159,7 @@ function smoothScrollTop() { smoothScrollToY(0, 700); }
   });
 
   var mailBtn = $('#tsc-mail-toggle'), form = $('#tsc-mail');
-  var email = $('#tsc-email'), consent = $('#tsc-consent'), optin = $('#tsc-optin'), hp = $('#tsc-website');
+  var email = $('#tsc-email'), consent = $('#tsc-consent'), hp = $('#tsc-website');
   var emailErr = $('#tsc-email-err'), consentErr = $('#tsc-consent-err'), status = $('#tsc-mail-status'), sendBtn = $('#tsc-send');
   mailBtn.addEventListener('click', function () {
     var open = form.hasAttribute('hidden');
@@ -1177,7 +1173,6 @@ function smoothScrollTop() { smoothScrollToY(0, 700); }
     return {
       email: email.value.trim(),
       consent: true,
-      optin: optin.checked,
       website: hp.value,
       profile: { type: state.type, employees: state.emp },
       items: vis.map(function (b) { return { id: b.getAttribute('data-id'), done: b.checked }; }),

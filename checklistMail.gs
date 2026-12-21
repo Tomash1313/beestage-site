@@ -342,8 +342,8 @@ function sheet_() {
     props.setProperty('SHEET_ID', ss.getId());
     const sh = ss.getSheets()[0];
     sh.setName('Emails');
-    sh.appendRow(['Time (Winnipeg)', 'Email', 'Agreed to checklist copy', 'Optional: tips and updates', 'Profile', 'Done', 'Total', 'Page', 'Referrer', 'Status']);
-    sh.getRange(1, 1, 1, 10).setFontWeight('bold').setBackground('#A76D45').setFontColor('#ffffff');
+    sh.appendRow(['Time (Winnipeg)', 'Email', 'Agreed to checklist copy', 'Profile', 'Done', 'Total', 'Page', 'Referrer', 'Status']);
+    sh.getRange(1, 1, 1, 9).setFontWeight('bold').setBackground('#A76D45').setFontColor('#ffffff');
     sh.setFrozenRows(1);
   }
   return ss.getSheets()[0];
@@ -355,12 +355,12 @@ function log_(email, p, status) {
   vis.forEach(function (g) { g.items.forEach(function (id) { total++; if (s.ticks[id]) done++; }); });
   sheet_().appendRow([
     Utilities.formatDate(new Date(), 'America/Winnipeg', 'yyyy-MM-dd HH:mm:ss'), email, 'yes',
-    p.optin === true ? 'yes' : 'no', profileLabel_(s), done, total,
+    profileLabel_(s), done, total,
     String(p.page || '').slice(0, 200), String(p.ref || '').slice(0, 200), status
   ]);
 }
 function lastRow_() { return sheet_().getLastRow(); }
-function setStatus_(row, status) { sheet_().getRange(row, 10).setValue(status); }
+function setStatus_(row, status) { sheet_().getRange(row, 9).setValue(status); }
 
 /* ---------- run these once from the editor ---------- */
 function authorize() {

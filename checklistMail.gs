@@ -20,7 +20,7 @@
  *   4. After any edit: Deploy > Manage deployments > edit > New version.
  */
 const TOOL_URL = 'https://beestage.ca/tools/tax-season-checklist';
-const LOGO_URL = 'https://beestage.ca/logo.png';
+const LOGO_URL = 'https://beestage.ca/email-logo.png';
 const SIG_LOGO_URL = 'https://beestage.ca/email-logo.png';
 const SENDER_NAME = 'B-Stage Bookkeeping';
 const REPLY_TO = 'hello@beestage.ca';

@@ -318,6 +318,14 @@ function build_(s) {
   h += '<tr><td bgcolor="' + BG + '" style="background:' + BG + ';background-image:linear-gradient(' + BG + ',' + BG + ');padding:14px 28px;font-size:11px;line-height:16px;color:' + SUB + ';border-top:1px solid ' + LINE + ';">You are receiving this because you asked for a copy of this checklist at beestage.ca. Your email address is used only by B-Stage Bookkeeping. Privacy Policy: <a href="https://beestage.ca/privacy-policy" style="color:' + BL + ';">beestage.ca/privacy-policy</a></td></tr>';
   h += '</table></td></tr></table></div>';
 
+  // Gmail dark mode recolours text; fill the letters with a gradient of the same colour so it is left alone.
+  h = h.replace(/style="([^"]*)"/g, function (m, st) {
+    if (st.indexOf('background') >= 0) return m;
+    const c = /(?:^|;)color:(#[0-9a-fA-F]{6})/.exec(st);
+    if (!c) return m;
+    return 'style="' + st + ';background-image:linear-gradient(' + c[1] + ',' + c[1] + ');-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;"';
+  });
+
   let t = 'Your Tax Season Bookkeeping Checklist\nFor: ' + profileLabel_(s) + '\n' + done + ' of ' + total + ' done\n';
   groups.forEach(function (g) {
     t += '\n' + g.title.toUpperCase() + '\n';
